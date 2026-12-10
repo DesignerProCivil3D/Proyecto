@@ -399,11 +399,24 @@ export function splitVehicleWheelMeshesBySpatialCenters(
     )) {
     throw new Error('La configuración de división espacial de ruedas no es válida.');
   }
-  const sourceMeshes = meshNames.map(name => model.getObjectByName(name));
-  if (sourceMeshes.some(mesh => !mesh?.isMesh)) {
-    const missingNames = meshNames.filter((name, index) => !sourceMeshes[index]?.isMesh);
+  const sourceMeshes = [];
+  const missingNames = [];
+  meshNames.forEach(name => {
+    const object = model.getObjectByName(name);
+    const namedMeshes = [];
+    object?.traverse(child => {
+      if (child.isMesh) namedMeshes.push(child);
+    });
+    if (!namedMeshes.length) {
+      missingNames.push(name);
+      return;
+    }
+    sourceMeshes.push(...namedMeshes);
+  });
+  if (missingNames.length) {
     throw new Error(`No se encontraron las mallas de rueda esperadas: ${missingNames.join(', ')}.`);
   }
+  const uniqueSourceMeshes = [...new Set(sourceMeshes)];
 
   const allCenters = [...wheelCenters, ...fixedCenters];
   const modelInverse = model.matrixWorld.clone().invert();
@@ -424,7 +437,7 @@ export function splitVehicleWheelMeshesBySpatialCenters(
     return pivot;
   });
 
-  sourceMeshes.forEach(mesh => {
+  uniqueSourceMeshes.forEach(mesh => {
     const geometry = mesh.geometry;
     const positions = geometry.attributes.position;
     const sourceIndices = geometry.index;

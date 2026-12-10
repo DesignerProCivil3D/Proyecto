@@ -17,7 +17,7 @@ import {
   splitIrizarWheelMeshes,
   splitVehicleWheelMeshes,
   splitVehicleWheelMeshesBySpatialCenters
-} from './vehicle-wheels.js?v=20261209-7';
+} from './vehicle-wheels.js?v=20261209-8';
 import { DriveController } from './drive.js?v=20261206-186';
 import { RouteSectionView } from './route-section-view.js?v=20261208-19';
 import { LongitudinalProfileView } from './longitudinal-profile.js?v=20261208-26';
@@ -1007,7 +1007,16 @@ const trafficVehicleSpecs = {
   fordF150Raptor: { label: 'Ford F-150 Raptor R 2024', color: 0x62686c, minimumSpacing: 7.5, dimensions: { width: 2.2, height: 2, length: 5.9 } },
   bmwM3Touring: { label: 'BMW M3 CS Touring 2025', color: 0x38556b, minimumSpacing: 6, dimensions: { width: 1.95, height: 1.47, length: 4.8 } },
   fordTruck1917: { label: 'Camión Ford 1917', color: 0x75684c, minimumSpacing: 6.5, dimensions: { width: 1.9, height: 2.4, length: 4.3 } },
-  ram2500PowerWagonDetailed: { label: 'RAM 2500 Power Wagon 2024 (modelo validado)', color: 0x56606a, minimumSpacing: 7.5, dimensions: { width: 2.15, height: 2, length: 5.9 } }
+  ram2500PowerWagonDetailed: { label: 'RAM 2500 Power Wagon 2024 (modelo validado)', color: 0x56606a, minimumSpacing: 7.5, dimensions: { width: 2.15, height: 2, length: 5.9 } },
+  volvoL220h: { label: 'Cargador frontal Volvo L220H', color: 0xd5a62e, minimumSpacing: 12, dimensions: { width: 3.2, height: 4.5, length: 8.5 } },
+  wheelLoader: { label: 'Cargador frontal con ruedas', color: 0xd5a62e, minimumSpacing: 11, dimensions: { width: 3, height: 3.8, length: 7.8 } },
+  trackedExcavator: { label: 'Excavadora sobre orugas', color: 0xd5a62e, minimumSpacing: 12, dimensions: { width: 2.7, height: 3.8, length: 8 } },
+  volvoFH12: { label: 'Tractocamión Volvo FH12', color: 0x5c6870, minimumSpacing: 15, dimensions: { width: 2.6, height: 3.8, length: 13.5 } },
+  jcb3cx: { label: 'Retroexcavadora JCB 3CX', color: 0xd5a62e, minimumSpacing: 9, dimensions: { width: 2.4, height: 3.1, length: 6.3 } },
+  compactTrackedExcavator: { label: 'Excavadora compacta sobre orugas', color: 0xd5a62e, minimumSpacing: 6, dimensions: { width: 1.6, height: 2.8, length: 4 } },
+  mototaxiHigh: { label: 'MotoTaxi de carrocería cerrada', color: 0xffc20a, minimumSpacing: 3.5, dimensions: { width: 1.35, height: 2.2, length: 2.8 } },
+  thaiTukTuk: { label: 'Tuk-tuk de estilo tailandés', color: 0xd7b34b, minimumSpacing: 4, dimensions: { width: 1.4, height: 1.95, length: 3.05 } },
+  jeepWrangler: { label: 'Jeep Wrangler', color: 0x5a6247, minimumSpacing: 6.5, dimensions: { width: 1.95, height: 1.9, length: 4.65 } }
 };
 const trafficModelAssets = {
   fordRanger2024: {
@@ -1078,13 +1087,13 @@ const trafficModelAssets = {
     wheelSpatialSplit: {
       meshes: ['tyre', 'black_wheel'],
       wheelCenters: [
-        { x: -0.82, y: -0.134, z: -1.277 },
-        { x: 0.828, y: -0.134, z: -1.277 },
-        { x: -0.82, y: -0.134, z: 1.274 },
-        { x: 0.828, y: -0.134, z: 1.274 }
+        { x: -0.817, y: 0.424, z: -1.456 },
+        { x: 0.824, y: 0.424, z: -1.456 },
+        { x: -0.817, y: 0.424, z: 1.095 },
+        { x: 0.824, y: 0.424, z: 1.095 }
       ],
       stationaryCenters: [
-        { x: 0.111, y: 0.573, z: 2.3 }
+        { x: 0.11, y: 1.132, z: 2.12 }
       ]
     }
   },
@@ -1260,6 +1269,77 @@ const trafficModelAssets = {
       wheelCount: 4
     },
     paintMaterialNames: ['bodypaint_A__tinted', 'lowerbodypaint__tinted', 'trunk_paint__tinted', 'doorpaint__tinted']
+  },
+  volvoL220h: {
+    sourcePath: '../Modelo Vehiculos/2014_volvo_l220h.glb',
+    paintMaterialNames: ['Color_D04']
+  },
+  wheelLoader: {
+    sourcePath: '../Modelo Vehiculos/wheel_loader.glb',
+    rotationY: Math.PI,
+    paintMaterialNames: ['base'],
+    wheelSpatialSplit: {
+      meshes: [
+        'wheel_low_wheels_0',
+        'wheel_cilinder_low_wheels_0',
+        'wheel_cilinder_inside_low_wheels_0'
+      ],
+      wheelCenters: [
+        { x: -0.395, y: 1.082, z: 7.948 },
+        { x: 2.528, y: 1.082, z: 7.948 },
+        { x: -0.395, y: 1.082, z: 3.646 },
+        { x: 2.528, y: 1.082, z: 3.646 }
+      ]
+    }
+  },
+  trackedExcavator: {
+    sourcePath: '../Modelo Vehiculos/excavator_06.glb',
+    rotationY: -Math.PI / 2,
+    wheelDetection: false,
+    noWheelContacts: true
+  },
+  volvoFH12: {
+    sourcePath: '../Modelo Vehiculos/volvo-fh12-_intercooler.glb',
+    wheelSplit: {
+      anchor: [
+        'Object_10', 'Object_18', 'Object_26', 'Object_37', 'Object_48', 'Object_59',
+        'Object_390', 'Object_417', 'Object_444', 'Object_471', 'Object_498', 'Object_525'
+      ],
+      meshMatcher: /^Object_(?:10|13|18|21|26|29|32|37|40|43|48|51|54|59|62|65|371|374|377|383|385|387|390|393|398|401|404|410|412|414|417|420|425|428|431|437|439|441|444|447|452|455|458|464|466|468|471|474|479|482|485|491|493|495|498|501|506|509|512|518|520|522|525|528)$/,
+      wheelCount: 12
+    },
+    paintMaterialNames: ['truck_paint_cab__fh.001', 'Material.002']
+  },
+  jcb3cx: {
+    sourcePath: '../Modelo Vehiculos/jcb_backhoe_loader_3cx_tractor.glb',
+    wheelDetection: false,
+    noWheelContacts: true
+  },
+  compactTrackedExcavator: {
+    sourcePath: '../Modelo Vehiculos/excavator_1.glb',
+    wheelDetection: false,
+    noWheelContacts: true
+  },
+  mototaxiHigh: {
+    sourcePath: '../Modelo Vehiculos/mototaxi_high.glb',
+    wheelDetection: false,
+    noWheelContacts: true,
+    paintMaterialNames: ['Material_27']
+  },
+  thaiTukTuk: {
+    sourcePath: '../Modelo Vehiculos/thai_tuk-tuk_-_3d_model_pbr_real-time.glb',
+    rotationY: -Math.PI / 2,
+    wheelSplit: {
+      anchor: ['rim_front_58', 'rim_rear_59'],
+      meshes: ['rim_front_58', 'rim_rear_59', 'tyre_front_67', 'tyre_rear_68'],
+      wheelCount: 3
+    },
+    wheelContactCount: 3,
+    paintMaterialNames: ['metallic_yellow_paint']
+  },
+  jeepWrangler: {
+    sourcePath: '../Modelo Vehiculos/jeep_wrangler_free.glb',
+    paintMaterialNames: ['Base']
   }
 };
 
@@ -2341,6 +2421,7 @@ const sceneModelCategories = {
   people: 'Personas',
   animals: 'Animales',
   plants: 'Vegetación',
+  vehicles: 'Vehículos',
   machinery: 'Maquinaria',
   roadside: 'Mobiliario y seguridad vial',
   custom: 'Modelos importados'
@@ -2378,7 +2459,12 @@ const sceneModelCatalog = [
   { id: 'volvo-l220h-loader', label: 'Cargador frontal Volvo L220H', category: 'machinery', path: '../Modelo Vehiculos/2014_volvo_l220h.glb', height: 4.5 },
   { id: 'wheel-loader', label: 'Cargador frontal con ruedas', category: 'machinery', path: '../Modelo Vehiculos/wheel_loader.glb', height: 3.8 },
   { id: 'tracked-excavator', label: 'Excavadora sobre orugas', category: 'machinery', path: '../Modelo Vehiculos/excavator_06.glb', height: 3.8 },
-  { id: 'volvo-fh12-truck', label: 'Tractocamión Volvo FH12 (estático)', category: 'machinery', path: '../Modelo Vehiculos/volvo-fh12-_intercooler.glb', height: 3.8 }
+  { id: 'volvo-fh12-truck', label: 'Tractocamión Volvo FH12 (estático)', category: 'machinery', path: '../Modelo Vehiculos/volvo-fh12-_intercooler.glb', height: 3.8 },
+  { id: 'jcb-3cx-backhoe', label: 'Retroexcavadora JCB 3CX', category: 'machinery', path: '../Modelo Vehiculos/jcb_backhoe_loader_3cx_tractor.glb', height: 3.1 },
+  { id: 'compact-tracked-excavator', label: 'Excavadora compacta sobre orugas', category: 'machinery', path: '../Modelo Vehiculos/excavator_1.glb', height: 2.8 },
+  { id: 'mototaxi-high', label: 'MotoTaxi · carrocería cerrada (estático)', category: 'vehicles', path: '../Modelo Vehiculos/mototaxi_high.glb', height: 2.2 },
+  { id: 'thai-tuk-tuk', label: 'Tuk-tuk · estilo tailandés (estático)', category: 'vehicles', path: '../Modelo Vehiculos/thai_tuk-tuk_-_3d_model_pbr_real-time.glb', height: 2.2 },
+  { id: 'jeep-wrangler', label: 'Jeep Wrangler · todoterreno (estático)', category: 'vehicles', path: '../Modelo Vehiculos/jeep_wrangler_free.glb', height: 1.9 }
 ];
 
 function populateSceneModelCatalog() {
@@ -2543,11 +2629,14 @@ function fitVehicleToDimensions(group, dimensions) {
 }
 
 function getVehicleWheelContacts(group, type, trafficWheels = []) {
+  const asset = trafficModelAssets[type];
+  if (asset?.noWheelContacts) return [];
   const measuredContacts = trafficWheels
     .map(wheel => wheel.contact)
     .filter(contact => contact &&
       [contact.x, contact.y, contact.z, contact.radius].every(Number.isFinite));
-  if (measuredContacts.length >= (type === 'mototaxi' ? 3 : 4)) return measuredContacts;
+  const minimumContactCount = asset?.wheelContactCount || (type === 'mototaxi' ? 3 : 4);
+  if (measuredContacts.length >= minimumContactCount) return measuredContacts;
 
   const layouts = {
     pickup: { x: 1.02, axles: [-1.55, 1.55], radius: 0.45 },
@@ -2715,6 +2804,7 @@ function markVehicleWheelContacts(model, matcher) {
 
 function collectTrafficWheelObjects(group, type) {
   const wheels = [];
+  if (trafficModelAssets[type]?.wheelDetection === false) return wheels;
   const groupedWheelObjects = [];
   const candidates = [];
   const meshes = [];
@@ -3014,7 +3104,19 @@ function getTrafficVehicleModel(type) {
       if (asset.wheelSpatialSplit) {
         splitVehicleWheelMeshesBySpatialCenters(model, asset.wheelSpatialSplit);
       }
-      if (asset.wheelSplit) splitVehicleWheelMeshes(model, asset.wheelSplit);
+      if (asset.wheelSplit) {
+        const meshNames = asset.wheelSplit.meshMatcher
+          ? []
+          : asset.wheelSplit.meshes;
+        if (asset.wheelSplit.meshMatcher) {
+          model.traverse(object => {
+            if (object.isMesh && asset.wheelSplit.meshMatcher.test(object.name)) {
+              meshNames.push(object.name);
+            }
+          });
+        }
+        splitVehicleWheelMeshes(model, { ...asset.wheelSplit, meshes: meshNames });
+      }
       if (asset.wheelMatcher) markVehicleWheelContacts(model, asset.wheelMatcher);
       if (type === 'frontier2004') forceOpaqueFrontierTires(model);
       if (asset.transparentMaterialNames) {
@@ -3810,9 +3912,11 @@ async function createTraffic(path) {
         config.type,
         group.userData.trafficWheels
       );
+      const minimumWheelContactCount = trafficModelAssets[config.type]?.wheelContactCount ||
+        (config.type === 'mototaxi' ? 3 : 4);
       group.userData.measuredWheelContacts =
         group.userData.trafficWheels.filter(wheel => wheel.contact).length >=
-        (config.type === 'mototaxi' ? 3 : 4);
+        minimumWheelContactCount;
       group.userData.pathLength = routeLength;
       group.userData.roadHalfWidth = group.userData.dimensions.width / 2;
       if (
@@ -4563,6 +4667,40 @@ const roadsideAssetCatalog = [
   { value: 'sign-lane-closed', label: 'Cierre de carril (temporal)', family: 'work', shape: 'work-panel', icon: 'lane-closed', valueLabel: 'Leyenda', defaultValue: 'CARRIL CERRADO' },
   { value: 'sign-flagger', label: 'PC-03 — Vigía', family: 'work', shape: 'work-warning', icon: 'flagger' }
 ];
+const preventiveSignImageCodes = new Set(
+  `P-10A P-10B P-11 P-12 P-13A P-13B P-14A P-14B P-15 P-16A P-16B
+  P-17 P-18 P-19 P-1A P-1B P-20 P-21 P-22 P-23 P-24 P-25 P-26 P-27
+  P-28 P-29 P-30 P-31 P-32 P-33 P-34 P-35 P-36 P-37 P-38 P-39 P-3A
+  P-3B P-40 P-41 P-42 P-43 P-44 P-46 P-47 P-48 P-49 P-50 P-51 P-52
+  P-5-1 P-5-2A P-5-2B P-53 P-54 P-55 P-56 P-57 P-58 P-59 P-6 P-60
+  P-61 P-7 P-8 P-9A P-9B`.split(/\s+/)
+);
+const preventiveSignImageOverrides = new Map([
+  ['P-45', 'P45.png'],
+  ['P-4A', 'P-4A.jpeg'],
+  ['P-4B', 'P-4B.jpeg']
+]);
+roadsideAssetCatalog.forEach(item => {
+  if (item.family !== 'warning') return;
+  const code = item.label.match(/^(P-\d+[A-Z]?(?:-\d+[A-Z]?)?)/)?.[1];
+  if (!item.faceImage && code) {
+    const imageCode = preventiveSignImageCodes.has(code)
+      ? code
+      : code.replace(/[A-Z]$/, '');
+    const fileName = preventiveSignImageOverrides.get(code)
+      || (preventiveSignImageCodes.has(imageCode) ? `${imageCode}.png` : null);
+    if (fileName) {
+      item.faceImage = new URL(
+        `../Señalizaciones/Señales Preventivas/${fileName}`,
+        import.meta.url
+      ).href;
+    }
+  }
+  if (item.faceImage) {
+    item.faceImageCrop = true;
+    item.faceImageCutout = true;
+  }
+});
 const roadsideProjectTypesByAsset = new Map([
   ['sign-no-parking', ['urban']],
   ['sign-speed-hump', ['urban']],
@@ -6713,6 +6851,53 @@ function createSignFaceTexture(definition, config) {
         const sourceContext = sourceCanvas.getContext('2d');
         if (!sourceContext) throw new Error('No se pudo analizar la transparencia de la imagen de la señal.');
         sourceContext.drawImage(image, 0, 0);
+        if (definition.faceImageCutout) {
+          const imageData = sourceContext.getImageData(
+            0,
+            0,
+            sourceCanvas.width,
+            sourceCanvas.height
+          );
+          const pixels = imageData.data;
+          const pixelCount = sourceCanvas.width * sourceCanvas.height;
+          const isNeutral = index => {
+            const offset = index * 4;
+            if (pixels[offset + 3] <= 8) return false;
+            const red = pixels[offset];
+            const green = pixels[offset + 1];
+            const blue = pixels[offset + 2];
+            return Math.max(red, green, blue) - Math.min(red, green, blue) <= 42;
+          };
+          const visited = new Uint8Array(pixelCount);
+          const queue = new Int32Array(pixelCount);
+          let queueStart = 0;
+          let queueEnd = 0;
+          const enqueueIfBackground = index => {
+            if (visited[index] || !isNeutral(index)) return;
+            visited[index] = 1;
+            queue[queueEnd++] = index;
+          };
+          for (let x = 0; x < sourceCanvas.width; x += 1) {
+            enqueueIfBackground(x);
+            enqueueIfBackground((sourceCanvas.height - 1) * sourceCanvas.width + x);
+          }
+          for (let y = 0; y < sourceCanvas.height; y += 1) {
+            enqueueIfBackground(y * sourceCanvas.width);
+            enqueueIfBackground(y * sourceCanvas.width + sourceCanvas.width - 1);
+          }
+          while (queueStart < queueEnd) {
+            const index = queue[queueStart++];
+            pixels[index * 4 + 3] = 0;
+            const x = index % sourceCanvas.width;
+            if (x > 0) enqueueIfBackground(index - 1);
+            if (x + 1 < sourceCanvas.width) enqueueIfBackground(index + 1);
+            if (index >= sourceCanvas.width) enqueueIfBackground(index - sourceCanvas.width);
+            if (index + sourceCanvas.width < pixelCount) {
+              enqueueIfBackground(index + sourceCanvas.width);
+            }
+          }
+          sourceContext.putImageData(imageData, 0, 0);
+        }
         const pixels = sourceContext.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height).data;
         let minX = sourceCanvas.width;
         let minY = sourceCanvas.height;
